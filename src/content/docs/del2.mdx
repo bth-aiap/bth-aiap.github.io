@@ -1,32 +1,58 @@
 ---
-title: Del 2 – Vanliga webbapplikationer
-description: Medelhög insats, fokus på underhållbarhet
+title: Uppdrag del 2 – Vanliga webbapplikationer
+description: Medelhög insats. Någon annan ska kunna lita på och ta över det du byggt
 ---
 
-**Examination:** seminarium (4 hp) och kodgranskning (1 hp).
+import { Aside } from '@astrojs/starlight/components';
 
-I del 2 bygger du en "vanlig" webbapplikation, till exempel en webbshop eller ett företags webbplats, eller ett icke-kritiskt internt system. Samma frågor om säkerhet och verifiering som i del 1, men med större fokus på **underhållbarhet**: kan någon annan, eller du själv om ett halvår, förstå och ändra koden?
+<p><span class="where harness">I harnessen</span> <span class="time">Seminarium 4 hp och kodgranskning 1 hp.</span></p>
 
-## Projekt
+**Uppdraget:** bygg en "vanlig" webbapplikation med AI, till exempel en webbshop, ett företags webbplats eller ett icke-kritiskt internt system, och lämna över den i ett skick där någon annan kan driva den vidare.
 
-Du väljer själv en webbapplikation. Ett nytt projekt väljs i varje kursdel.
+Insatsen är högre än i del 1: nu finns det användare, data och någon som ska äga koden efter dig. Samma frågor om säkerhet och verifiering gäller, men med större fokus på **underhållbarhet**: kan någon annan, eller du själv om ett halvår, förstå och ändra koden?
 
-## Uppgift
+## Så börjar du
 
-Se [uppgift del 2](/uppgifter/del2/) för utmaning, vägledande frågor och krav.
+Arbetsgången är densamma som i del 1, i ett nytt repo och med ett nytt projekt.
 
-## Startrepo
+1. Forka och klona startrepot, på samma sätt som i [in i harnessen](/del0/in-i-harnessen/):
 
-Forka och klona startrepot för del 2.
+   ```bash
+   gh repo fork bth-aiap/aiap-part2-webapp --clone
+   cd aiap-part2-webapp
+   ```
 
-## Läsa
+2. Läs `AGENTS.md`. Den har fler rubriker än i del 1, bland annat *Maintainability* och *Ethics and sustainability*.
+3. Starta din agent och arbeta dig genom [uppgiften](/uppgifter/del2/).
+
+## Vad som är nytt
+
+| | Del 1 | Del 2 |
+|---|---|---|
+| Vem drabbas av fel | mest du själv | användare och en kund |
+| Automatiska kontroller | någon del av verifieringen | körs i CI vid varje ändring |
+| Underhållbarhet | inget krav | ska bevisas, till exempel med en ny agentsession som bara får din dokumentation |
+| Etik och hållbarhet | ingår inte | egen analys |
+| Granskning | ingen | du granskar andras repon, och andra granskar ditt |
+
+## Kursens agenter i del 2
+
+[Mentorn, kunden och sabotören](/kunskap/agenter/) följer med från del 1, i versioner som är anpassade till den högre insatsen.
+
+{/* TODO: rollerna finns ännu inte i aiap-part2-webapp. Lägg till dem där (mentorn mot K1–K12, kunden som beställare, sabotören mot CI), se QUESTIONS.md */}
+
+## Uppgift och krav
+
+[Uppgift del 2](/uppgifter/del2/) har utmaningen, de vägledande frågorna och kraven K1–K12.
+
+## Läs vid sidan av
 
 * [Generera, verifiera, testa, validera](/kunskap/verifiering/)
-* [Entreprenörskap](/kunskap/entreprenorskap/) – vinkel i den här delen: affärsmodell och ekonomi
+* [Entreprenörskap](/kunskap/entreprenorskap/), med vinkeln affärsmodell och ekonomi
 * [Etik och hållbarhet](/kunskap/etik_och_hallbarhet/)
 
-## Kodgranskning
+## Kodgranskning och seminarium
 
-Se [kodgranskning](/kunskap/kodgranskning/).
+Se [kodgranskning](/kunskap/kodgranskning/) och [seminarier](/kunskap/seminarier/). Examinationen beskrivs under [examination](/kunskap/examination/).
 
-{/* TODO: konkret uppgift/projektbeskrivning, veckoplanering, se QUESTIONS.md */}
+{/* TODO: veckoplanering och datum, se QUESTIONS.md */}

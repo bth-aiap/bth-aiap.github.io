@@ -1,31 +1,93 @@
 ---
-title: Del 1 – Hobbyprojekt
-description: Låg insats, vilken verifiering räcker?
+title: Uppdrag del 1 – Hobbyprojekt
+description: Låg insats. Bygg och lansera något du själv bryr dig om
 ---
 
-**Examination:** seminarium, 4 hp. Ingen kodgranskning.
+import { Aside } from '@astrojs/starlight/components';
 
-I del 1 bygger du ett hobbyprojekt med AI. Projektet står på låg insats: om det går sönder drabbas i princip bara du. Frågan som drivs genom delen är därför **vilken nivå av säkerhet och verifiering som faktiskt behövs** för den här typen av projekt, och vad som är slöseri.
+<p><span class="where harness">I harnessen</span> <span class="time">Seminarium, 4 hp. Ingen kodgranskning.</span></p>
 
-## Projekt
+**Uppdraget:** välj ett problem du själv bryr dig om och bygg och lansera en lösning på det, med AI i hela arbetet.
 
-Du väljer själv ett hobbyprojekt. Ett nytt projekt väljs i varje kursdel.
+Projektet står på låg insats: om det går sönder drabbas i princip bara du. Frågan som drivs genom delen är därför **vilken nivå av säkerhet och verifiering som faktiskt behövs** för den här typen av projekt, och vad som är slöseri.
 
-## Uppgift
+<Aside type="note" title="Har du inte börjat?">
+Del 1 görs i ditt eget repo. Har du inte forkat startrepot och startat mentorn än, gör [in i harnessen](/del0/in-i-harnessen/) först.
+</Aside>
 
-Se [uppgift del 1](/uppgifter/del1/) för utmaning, vägledande frågor och krav.
+## Färdplan
+
+Det här är en väg genom delen, inte ett schema. Mentorn hjälper dig hålla reda på var du är, och du kan när som helst fråga den vad som är nästa steg.
+
+<ol class="path">
+  <li>
+    <code>/mentor start</code>
+    <strong>Kom igång</strong>
+    <p>Mentorn visar hur repot fungerar och hjälper dig mot ett problem värt att lösa. Valet är ditt.</p>
+  </li>
+  <li>
+    <code>/client brief</code>
+    <strong>Hitta kraven</strong>
+    <p>Beskriv projektet i <code>AGENTS.md</code> och intervjua sedan kunden. Vad behöver personen som du inte tänkt på?</p>
+  </li>
+  <li>
+    <span class="where harness">Du bestämmer</span>
+    <strong>Bedöm risken</strong>
+    <p>Vad kan gå fel, vem drabbas, och vilken verifieringsnivå räcker? Skriv krav som går att kontrollera.</p>
+  </li>
+  <li>
+    <span class="where harness">Din agent</span>
+    <strong>Generera och verifiera</strong>
+    <p>Bygg i små steg. Kör, läs och testa varje steg. Skriv ner när verifieringen hittar ett fel.</p>
+  </li>
+  <li>
+    <code>/saboteur plant</code>
+    <strong>Träna på att hitta fel</strong>
+    <p>Sabotören planterar fel i din kod. Hur många fångar din verifiering? Vad ändrar du efteråt?</p>
+  </li>
+  <li>
+    <code>/client change</code>
+    <strong>Hantera en ändring</strong>
+    <p>Kunden vill ha något nytt. Håller din riskbedömning fortfarande?</p>
+  </li>
+  <li>
+    <span class="where harness">En andra agent</span>
+    <strong>Jämför</strong>
+    <p>Ge samma uppgift till en annan kodagent och skriv ner vad som skilde, se <a href="/del0/fler-verktyg/">fler verktyg</a>.</p>
+  </li>
+  <li>
+    <code>/client demo</code>
+    <strong>Lansera</strong>
+    <p>Gör projektet åtkomligt för andra, låt kunden prova det, och räkna på vad det kostade.</p>
+  </li>
+  <li>
+    <code>/mentor seminar</code>
+    <strong>Öva seminariet</strong>
+    <p>Kör <code>/mentor status</code> för att se var underlaget är tunt, och öva sedan på att försvara dina beslut.</p>
+  </li>
+  <li>
+    <span class="where human">Med människor</span>
+    <strong>Seminarium</strong>
+    <p>Du redogör för dina beslut, din verifiering och projektets värde och kostnad. Här examineras du.</p>
+  </li>
+</ol>
+
+## Uppgift och krav
+
+[Uppgift del 1](/uppgifter/del1/) har utmaningen, de vägledande frågorna och kraven K1–K10. Det är den som gäller för godkänt.
 
 ## Startrepo
 
-Forka och klona startrepot för del 1. Det innehåller i huvudsak `AGENTS.md` och `CLAUDE.md`.
+[`aiap-part1-hobby`](https://github.com/bth-aiap/aiap-part1-hobby). Det innehåller `AGENTS.md`, som är både instruktioner till din agent och din dokumentation, och [kursens agenter](/kunskap/agenter/). Koden genererar du själv.
 
-## Läsa
+## Läs vid sidan av
 
 * [Generera, verifiera, testa, validera](/kunskap/verifiering/)
-* [Entreprenörskap](/kunskap/entreprenorskap/) – vinkel i den här delen: från idé till lansering
+* [Bakgrund om LLM:er](/del0/llm-bakgrund/) och [harness](/del0/harness/), under de första veckorna
+* [Entreprenörskap](/kunskap/entreprenorskap/), med vinkeln från idé till lansering
 
 ## Seminarium
 
 Se [seminarier](/kunskap/seminarier/).
 
-{/* TODO: konkret uppgift/projektbeskrivning, veckoplanering, se QUESTIONS.md */}
+{/* TODO: veckoplanering och datum, se QUESTIONS.md */}

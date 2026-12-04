@@ -1,34 +1,64 @@
 ---
-title: Del 3 – Verksamhetskritisk mjukvara
-description: Hög insats, krav på verifiering och validering
+title: Uppdrag del 3 – Verksamhetskritisk mjukvara
+description: Hög insats. Du ska kunna argumentera för att systemet är tillförlitligt
 ---
 
-**Examination:** seminarium (4 hp) och kodgranskning (2 hp).
+import { Aside } from '@astrojs/starlight/components';
 
-I del 3 arbetar du med mjukvara som är kritisk för samhället, helst inom försvar, sjöfart eller flyg. Här kan fel kosta liv eller säkerhet, och kraven på verifiering och validering är de högsta i kursen.
+<p><span class="where harness">I harnessen</span> <span class="time">Seminarium 4 hp och kodgranskning 2 hp.</span></p>
 
-## Projekt
+**Uppdraget:** välj ett system inom försvar, sjöfart eller flyg, till exempel ett flygkontrollsystem eller ett system för kollisionsundvikande till sjöss. Bygg en kärna av det med AI och **argumentera för att den är tillförlitlig**.
 
-Du väljer själv ett system inom försvar, sjöfart eller flyg, till exempel ett flygkontrollsystem eller ett system för kollisionsundvikande till sjöss. Ett nytt projekt väljs i varje kursdel.
+Här kan fel kosta liv eller säkerhet, och kraven på verifiering och validering är de högsta i kursen. Det räcker inte att koden verkar fungera. Du ska kunna visa hur du vet, och säga vad du inte har bevisat.
+
+<Aside type="caution" title="Öppen information">
+Projektet ska vara fiktivt eller bygga på öppen information. Använd inte sekretessbelagd information eller information du fått tillgång till genom ditt arbete.
+</Aside>
 
 {/* TODO: standarder att referera till (t.ex. DO-178C) och begränsningar för vad projektet får innehålla, se QUESTIONS.md */}
 
-## Uppgift
+## Så börjar du
 
-Se [uppgift del 3](/uppgifter/del3/) för utmaning, vägledande frågor och krav.
+Arbetsgången är densamma som tidigare, i ett nytt repo och med ett nytt projekt.
 
-## Startrepo
+1. Forka och klona startrepot:
 
-Forka och klona startrepot för del 3.
+   ```bash
+   gh repo fork bth-aiap/aiap-part3-critical --clone
+   cd aiap-part3-critical
+   ```
 
-## Läsa
+2. Läs `AGENTS.md`. Nya rubriker är bland annat *Hazards and failure modes* och *Assurance argument*.
+3. Starta din agent och arbeta dig genom [uppgiften](/uppgifter/del3/).
+
+## Vad som är nytt
+
+| | Del 2 | Del 3 |
+|---|---|---|
+| Vad ett fel kan kosta | pengar, förtroende, data | liv eller säkerhet |
+| Krav och verifiering | varje krav verifieras | spårbarhetstabell, minst två typer av verifiering, felfall testas uttryckligen |
+| Oberoende | inget krav | den som verifierar får inte dela misstag med den som genererat |
+| Granskning av AI-kod | granskas | varje ändring granskas av en människa, och det dokumenteras |
+| Slutprodukt | en applikation någon kan ta över | ett *assurance*-argument med påståenden, belägg och kända luckor |
+
+## Kursens agenter i del 3
+
+[Mentorn, kunden och sabotören](/kunskap/agenter/) följer med, i versioner som är anpassade till den höga insatsen. Tänk på oberoendet när du använder dem: en agent som granskar kod den själv har skrivit är ingen oberoende kontroll.
+
+{/* TODO: rollerna finns ännu inte i aiap-part3-critical. Lägg till dem där (mentorn mot K1–K14, sabotören mot spårbarhet och felfall, eventuellt en granskarroll som kräver belägg), se QUESTIONS.md */}
+
+## Uppgift och krav
+
+[Uppgift del 3](/uppgifter/del3/) har utmaningen, de vägledande frågorna och kraven K1–K14.
+
+## Läs vid sidan av
 
 * [Generera, verifiera, testa, validera](/kunskap/verifiering/)
-* [Entreprenörskap](/kunskap/entreprenorskap/) – vinkel i den här delen: vad tillförlitlighet kostar
+* [Entreprenörskap](/kunskap/entreprenorskap/), med vinkeln vad tillförlitlighet kostar
 * [Etik och hållbarhet](/kunskap/etik_och_hallbarhet/)
 
-## Kodgranskning
+## Kodgranskning och seminarium
 
-Se [kodgranskning](/kunskap/kodgranskning/).
+Se [kodgranskning](/kunskap/kodgranskning/) och [seminarier](/kunskap/seminarier/). Examinationen beskrivs under [examination](/kunskap/examination/).
 
-{/* TODO: konkret uppgift/projektbeskrivning, veckoplanering, se QUESTIONS.md */}
+{/* TODO: veckoplanering och datum, se QUESTIONS.md */}
