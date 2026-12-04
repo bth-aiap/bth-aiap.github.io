@@ -175,3 +175,29 @@
 	color: var(--aiap-harness);
 	margin-bottom: 0.3rem;
 }
+
+/* The 747 in the hero: a slow climb, unless the visitor prefers no motion */
+.hero > img {
+	max-width: min(22rem, 70vw);
+	filter: drop-shadow(0 1.2rem 1.6rem color-mix(in srgb, var(--sl-color-accent) 35%, transparent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero > img {
+		animation: aiap-climb 7s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes aiap-climb {
+	from {
+		transform: translate(-0.6rem, 0.6rem);
+	}
+	to {
+		transform: translate(0.6rem, -0.6rem);
+	}
+}
+
+.sl-markdown-content .credit {
+	font-size: var(--sl-text-xs);
+	opacity: 0.75;
+}
