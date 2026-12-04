@@ -7,6 +7,10 @@ import { Aside } from '@astrojs/starlight/components';
 
 Den här uppgiften är upplagd som en **utmaningsbaserad** (challenge-based) uppgift. Du får ingen färdig kravspecifikation. Du formulerar själv problemet, bestämmer vad som behöver byggas och avgör hur mycket verifiering som är rimligt. Kraven nedan handlar om *hur du arbetar och dokumenterar*, inte om vad du bygger.
 
+<p><span class="where harness">I harnessen</span></p>
+
+Uppgiften gör du i din fork av startrepot, tillsammans med din kodagent. [Uppdraget för del 1](/del1/) visar en väg genom arbetet, och [mentorn](/kunskap/agenter/) kan när som helst visa var du står mot kraven nedan.
+
 ## Stor idé
 
 Med AI går det att bygga nästan vad som helst på en helg. Det som skiljer ett projekt som håller från ett som inte gör det är vad du gör efter att koden finns.
@@ -42,13 +46,16 @@ Dessa frågor ska du kunna svara på i slutet, och på vägen dit formulerar du 
 
 Dessa är förslag på hur du kan angripa utmaningen. Hur du gör bestämmer du själv.
 
-1. Skriv ner problemet och en minimal användbar version innan du ber AI om något.
+1. Skriv ner problemet och en minimal användbar version innan du ber AI om något. Intervjua sedan kunden med `/client brief` och se vad du missat.
 2. Gör en snabb riskbedömning och bestäm vilken verifieringsnivå du tänker hålla.
 3. Generera en första version och verifiera den: kör den, läs den, testa den.
 4. Skriv tester som utgår från *kraven* snarare än från den kod som genererades.
-5. Prova minst två olika agenter (till exempel Claude Code, Codex eller OpenCode) på samma problem och jämför.
-6. Lansera, och mät vad AI-användningen kostade.
-7. Förbered seminariet utifrån din dokumentation.
+5. Mät din verifiering med `/saboteur plant` och `/saboteur reveal`, och bestäm om verifieringsplanen behöver ändras.
+6. Prova minst två olika agenter (till exempel Claude Code, Codex eller OpenCode) på samma problem och jämför.
+7. Lansera, låt kunden prova med `/client demo`, och mät vad AI-användningen kostade.
+8. Kontrollera underlaget med `/mentor status` och öva seminariet med `/mentor seminar`.
+
+Rollerna beskrivs under [kursens agenter](/kunskap/agenter/). De är övning: ingen av dem är ett krav, och ingen av dem bedömer dig.
 
 Resurser: [Generera, verifiera, testa, validera](/kunskap/verifiering/), [Entreprenörskap](/kunskap/entreprenorskap/), [del 0](/del0/).
 
@@ -64,7 +71,7 @@ Alla krav ska vara uppfyllda för godkänt. De bedöms utifrån ditt repo och di
 
 **K4. Krav och verifieringsplan.** Under *Requirements* och *Verification plan* listar du dina krav och hur varje krav verifieras (test, körning, granskning). Minst en del av verifieringen är automatiserad.
 
-**K5. Verifiering som verkligen hittat något.** Under *AI usage log* dokumenterar du minst ett fall där din verifiering hittade ett fel eller en hallucination i AI-genererad kod, hur du hittade det och vad du gjorde.
+**K5. Verifiering som verkligen hittat något.** Under *AI usage log* dokumenterar du minst ett fall där din verifiering hittade ett fel eller en hallucination i AI-genererad kod, hur du hittade det och vad du gjorde. Fel som sabotören planterat räknas inte hit, eftersom de är övning.
 
 **K6. Grundläggande säkerhet.** Under *Security* redogör du för hur du hanterat hemligheter, beroenden och indata, anpassat till vald nivå.
 
