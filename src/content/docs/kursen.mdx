@@ -1,0 +1,73 @@
+---
+title: Så fungerar kursen
+description: Upplägget i AIAP, från webbplatsen till harnessen
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+AIAP är en kurs i att utveckla mjukvara med AI, och kursen är själv byggd på det sättet. Det finns inga föreläsningar. Du lär dig genom att lösa tre öppna utmaningar med stigande insats, med AI-agenter som handledare på vägen och läraren som samtalspartner och examinator.
+
+## Två platser
+
+Kursen utspelar sig på två ställen, och du byter från det ena till det andra en gång.
+
+<p><span class="where web">På webben</span></p>
+
+Du börjar här. [Del 0](/del0/) tar dig från en tom dator till en fungerande miljö och en första session med en kodagent. Allt i del 0 läser du och gör med webbplatsen öppen bredvid terminalen. Webbplatsen är också kursens uppslagsverk: uppgifter, krav och bakgrund finns alltid kvar här.
+
+<p><span class="where harness">I harnessen</span></p>
+
+Från del 1 arbetar du i ditt eget repo, i terminalen, tillsammans med din kodagent. Programmet som kör agenten kallas en *harness*, och det är därifrån kursen drivs. Startrepot för varje del innehåller instruktioner till agenten och tre roller den kan spela: [mentorn, kunden och sabotören](/kunskap/agenter/). Du frågar mentorn var du står och vad som är nästa steg, i stället för att leta efter det på en webbsida.
+
+<Aside type="tip" title="Var du än är">
+Kör du fast i harnessen går det alltid att komma tillbaka hit. Mentorn länkar till sidorna här när du behöver läsa mer.
+</Aside>
+
+## Vad du behöver kunna innan
+
+Kursen förutsätter 15 hp programmering, alltså ungefär en eller två grundkurser. Du ska ha skrivit program med variabler, villkor, loopar och funktioner i något språk.
+
+Du behöver **inte** ha:
+
+* använt en kodagent förut
+* arbetat i terminalen
+* använt git eller GitHub
+* någon miljö installerad
+
+Allt det går vi igenom i [del 0](/del0/). Har du redan en fungerande miljö går del 0 fort, men hoppa inte över [steget in i harnessen](/del0/in-i-harnessen/).
+
+## Vad du gör och vad agenterna gör
+
+I den här kursen är AI-användning ett krav. Agenten skriver koden, testerna och mycket av dokumentationen. Det som är ditt, och som ingen agent kan ta över, är besluten:
+
+* vad som ska byggas och för vem
+* vad som står på spel om det går fel
+* hur mycket verifiering som räcker, och vad du medvetet avstår från
+* om du litar på det agenten påstår
+
+Därför handlar kraven i uppgifterna om hur du arbetar och dokumenterar, inte om vad du bygger. Kursens kärnprocess är [generera, verifiera, testa, validera](/kunskap/verifiering/).
+
+## Tre uppdrag
+
+| Del | Uppdrag | Insats | Examination |
+|-----|---------|--------|-------------|
+| [Del 0](/del0/) | Startbanan: miljö och första sessionen | ingen | inga poäng |
+| [Del 1](/del1/) | Bygg och lansera ett hobbyprojekt | låg | seminarium 4 hp |
+| [Del 2](/del2/) | Bygg en webbapplikation som någon annan kan ta över | medelhög | seminarium 4 hp, kodgranskning 1 hp |
+| [Del 3](/del3/) | Bygg kärnan i ett verksamhetskritiskt system och argumentera för att den håller | hög | seminarium 4 hp, kodgranskning 2 hp |
+
+Varje del har ett eget startrepo och ett nytt projekt. Del 2 bygger inte vidare på koden från del 1.
+
+## Vad läraren gör
+
+Läraren föreläser inte och svarar inte på rutinfrågor om verktyg. Det klarar agenterna, dygnet runt. Lärarens tid går till det som bara en människa kan göra: samtal med dig om dina beslut, och seminarierna där du examineras.
+
+Agenterna sätter aldrig betyg. De kan visa var underlaget för ett krav är tunt, men det är läraren som bedömer, utifrån ditt repo, din `AGENTS.md` och seminariet. Se [examination](/kunskap/examination/).
+
+{/* TODO: former för lärarkontakt (handledning, öppna tider, kanal för frågor), se QUESTIONS.md */}
+
+## Kostnad
+
+Kodagenterna kräver konton hos respektive leverantör, och användningen kostar pengar. Det är ännu inte klart om skolan eller studenterna står för kostnaden. Vi uppdaterar den här sidan när det är beslutat.
+
+{/* TODO: kostnad och licenser, se QUESTIONS.md */}

@@ -1,53 +1,126 @@
 ---
-title: Välkommen till AIAP
-description: Kurswebbplats för kursen AI-accelererad programmering vid BTH
+title: AI-accelererad programmering
+description: Kurswebbplats för kursen AI-accelererad programmering (AIAP) vid BTH
 template: splash
+hero:
+  tagline: Du är den enda människan i en studio full av agenter. AI skriver koden. Du bestämmer vad som ska byggas, och du svarar för att det håller.
+  actions:
+    - text: Börja här
+      link: /del0/
+      icon: right-arrow
+    - text: Så fungerar kursen
+      link: /kursen/
+      variant: minimal
 ---
 
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-Välkommen till kursen AI-accelererad programmering. I den här kursen använder du AI till fullo för att utveckla mjukvara. AI-användning är ett krav. Fokus ligger på vad du gör **med** koden efteråt: att **generera, verifiera, testa och validera**.
+Kursen har inga föreläsningar. Du börjar här på webbplatsen, och när din miljö fungerar flyttar kursen in i din terminal: en mentor, en kund och en sabotör väntar i ditt eget repo. Läraren träffar du i samtal och seminarier.
 
-Kursens röda tråd är *insatsen*: hur mycket står på spel om koden är fel? Det avgör hur hårda krav vi ställer på säkerhet och verifiering.
+Du behöver inte ha använt en kodagent förut. Det räcker att du har programmerat lite, ungefär en eller två grundkurser.
 
-## Kursdelar
+## Vägen genom kursen
+
+<ol class="path">
+  <li>
+    <span class="where web">På webben</span>
+    <strong>Gör i ordning din miljö</strong>
+    <p>Terminal, git, GitHub och din första kodagent. Steg för steg, från noll.</p>
+  </li>
+  <li>
+    <span class="where web">På webben</span>
+    <strong>Din första session</strong>
+    <p>Du låter en agent bygga något litet och lär dig läsa, köra och ifrågasätta det den gjorde.</p>
+  </li>
+  <li>
+    <span class="where harness">I harnessen</span>
+    <strong>Kliv in i kursrepot</strong>
+    <p>Du forkar startrepot för del 1 och säger hej till mentorn. Därifrån leder agenterna dig vidare.</p>
+  </li>
+  <li>
+    <span class="where harness">I harnessen</span>
+    <strong>Tre uppdrag, stigande insats</strong>
+    <p>Hobbyprojekt, webbapplikation, verksamhetskritiskt system. Ett nytt projekt och ett nytt repo per del.</p>
+  </li>
+  <li>
+    <span class="where human">Med människor</span>
+    <strong>Seminarier</strong>
+    <p>Varje del avslutas med ett muntligt seminarium där du försvarar dina beslut. Det är där du examineras.</p>
+  </li>
+</ol>
+
+<p><a href="/del0/">Gå till startbanan</a></p>
+
+## Uppdragen
+
+Kursens röda tråd är *insatsen*: hur mycket står på spel om koden är fel? Ju högre insats, desto mer måste du kunna bevisa.
 
 <CardGrid>
 
 <LinkCard
-  title="Del 0 – Förberedelser"
+  title="Del 0 – Startbanan"
   href="/del0/"
-  description="Utvecklarmiljö, bakgrund om LLM:er och harness. Inga poäng."
+  description="På webben. Miljö, första sessionen och steget in i harnessen. Inga poäng."
 />
 
 <LinkCard
   title="Del 1 – Hobbyprojekt"
   href="/del1/"
-  description="Låg insats. Vilken nivå av säkerhet och verifiering räcker? Seminarium, 4 hp."
+  description="Låg insats. Bygg och lansera något du själv bryr dig om. Hur mycket verifiering räcker? Seminarium, 4 hp."
 />
 
 <LinkCard
   title="Del 2 – Vanliga webbapplikationer"
   href="/del2/"
-  description="Medelhög insats med fokus på underhållbarhet, etik och hållbarhet. Seminarium 4 hp + kodgranskning 1 hp."
+  description="Medelhög insats. Någon annan ska kunna lita på och ta över det du byggt. Seminarium 4 hp + kodgranskning 1 hp."
 />
 
 <LinkCard
   title="Del 3 – Verksamhetskritisk mjukvara"
   href="/del3/"
-  description="Försvar, sjöfart och flyg. Högsta kraven på verifiering och validering. Seminarium 4 hp + kodgranskning 2 hp."
+  description="Hög insats inom försvar, sjöfart eller flyg. Du ska kunna argumentera för att systemet är tillförlitligt. Seminarium 4 hp + kodgranskning 2 hp."
 />
 
 </CardGrid>
+
+## Kursens agenter
+
+I varje startrepo finns roller som din egen kodagent kan spela. De är övning och stöd. De sätter inga betyg, och de kan ha fel.
+
+<div class="cast">
+  <div>
+    <strong>Mentorn</strong>
+    <code>/mentor</code>
+    <p>Visar var du står mot kraven, förklarar utifrån din egen kod och övar seminariet med dig.</p>
+  </div>
+  <div>
+    <strong>Kunden</strong>
+    <code>/client</code>
+    <p>Spelar personen som projektet är till för. Vag, vänlig och med behov du måste fråga dig fram till.</p>
+  </div>
+  <div>
+    <strong>Sabotören</strong>
+    <code>/saboteur</code>
+    <p>Planterar kända fel i din kod. Du letar upp dem och ser sedan vad din verifiering släppte igenom.</p>
+  </div>
+</div>
+
+<p><a href="/kunskap/agenter/">Läs mer om kursens agenter</a></p>
 
 ## Om kursen
 
 <CardGrid>
 
 <LinkCard
+  title="Så fungerar kursen"
+  href="/kursen/"
+  description="Upplägget, vad du behöver kunna innan, och vad läraren gör."
+/>
+
+<LinkCard
   title="Examination"
   href="/kunskap/examination/"
-  description="Tre seminarier och kodgranskning av andra studenters kod. Totalt 15 hp."
+  description="Tre seminarier och kodgranskning av andra studenters kod. Totalt 15 hp, godkänt eller underkänt."
 />
 
 <LinkCard
@@ -62,20 +135,8 @@ Kursens röda tråd är *insatsen*: hur mycket står på spel om koden är fel? 
   description="Bygga och lansera en egen produkt, och räkna på den. En röd tråd genom del 1–3."
 />
 
-<LinkCard
-  title="Etik och hållbarhet"
-  href="/kunskap/etik_och_hallbarhet/"
-  description="Ingår i del 2 och del 3."
-/>
-
-<LinkCard
-  title="Seminarier och kodgranskning"
-  href="/kunskap/seminarier/"
-  description="Så fungerar examinationen i praktiken."
-/>
-
 </CardGrid>
 
-Kursen är en helterminskurs från ungefär 1 september till mitten av januari. Del 1–3 löper efter varandra, ungefär en tredjedel av terminen vardera. Varje poänggivande del har ett eget startrepo som du forkar och klonar. Allt bedöms med godkänt/underkänt, och inlämning sker via GitHub.
+Kursen är en fristående distanskurs på 15 hp som går över hela höstterminen, från ungefär 1 september till mitten av januari. Del 1–3 löper efter varandra, ungefär en tredjedel av terminen vardera.
 
 {/* TODO: exakta datum per del, se QUESTIONS.md */}

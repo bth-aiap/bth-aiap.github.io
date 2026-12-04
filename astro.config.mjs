@@ -12,36 +12,47 @@ export default defineConfig({
 			locales: { root: { label: 'Svenska', lang: 'sv' } },
 			sidebar: [
 				{
-					label: 'Kursöversikt',
+					label: 'Börja här',
+					items: ['kursen', 'kunskap/agenter'],
+				},
+				{
+					label: 'Del 0 – Startbanan (på webben)',
+					items: [
+						'del0',
+						'del0/setup',
+						'del0/forsta-sessionen',
+						'del0/in-i-harnessen',
+					],
+				},
+				{
+					label: 'Del 1 – Hobbyprojekt',
+					items: ['del1', 'uppgifter/del1'],
+				},
+				{
+					label: 'Del 2 – Webbapplikationer',
+					items: ['del2', 'uppgifter/del2'],
+				},
+				{
+					label: 'Del 3 – Verksamhetskritiskt',
+					items: ['del3', 'uppgifter/del3'],
+				},
+				{
+					label: 'Kunskapsbank',
+					items: [
+						'kunskap/verifiering',
+						'del0/llm-bakgrund',
+						'del0/harness',
+						'del0/fler-verktyg',
+						'kunskap/entreprenorskap',
+						'kunskap/etik_och_hallbarhet',
+					],
+				},
+				{
+					label: 'Examination',
 					items: [
 						'kunskap/examination',
 						'kunskap/seminarier',
 						'kunskap/kodgranskning',
-					],
-				},
-				{
-					label: 'Del 0 – Förberedelser',
-					items: [
-						'del0',
-						'del0/setup',
-						'del0/llm-bakgrund',
-						'del0/harness',
-					],
-				},
-				{
-					label: 'Kursdelar',
-					items: ['del1', 'del2', 'del3'],
-				},
-				{
-					label: 'Uppgifter',
-					items: ['uppgifter/del1', 'uppgifter/del2', 'uppgifter/del3'],
-				},
-				{
-					label: 'Kunskap',
-					items: [
-						'kunskap/verifiering',
-						'kunskap/entreprenorskap',
-						'kunskap/etik_och_hallbarhet',
 					],
 				},
 			],
