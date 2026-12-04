@@ -1,0 +1,99 @@
+---
+title: Din första session
+description: Låt en kodagent bygga något litet och lär dig granska vad den gjorde
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<p><span class="where web">På webben</span> <span class="time">Steg 2 av 3, ungefär 2 studietimmar</span></p>
+
+Nu ska du låta agenten bygga något, för första gången. Programmet du gör här är oviktigt och du kan slänga det efteråt. Det du övar på är arbetssättet: **be, läs, kör, ifrågasätt, spara**. Det är samma rörelse du gör hela kursen, bara med högre insats.
+
+## Vad som händer i en session
+
+När du startar agenten i en mapp får den tillgång till filerna där. Du skriver vad du vill ha gjort i vanlig text. Agenten läser filer, föreslår ändringar och kör kommandon, ett steg i taget, tills den anser sig vara klar.
+
+Tre saker är bra att veta innan du börjar:
+
+* **Agenten frågar om lov.** Innan den ändrar en fil eller kör ett kommando visar den vad den tänker göra och väntar på ditt svar. Läs innan du godkänner. Förstår du inte kommandot, fråga agenten vad det gör.
+* **Agenten kan ha fel.** Den kan säga att något fungerar utan att ha provat. Att kontrollera det är ditt jobb, och kursens huvudämne.
+* **Du kan alltid avbryta.** Tryck `Esc` för att stoppa agenten mitt i ett steg, och `Ctrl+C` för att avsluta programmet.
+
+## Gör så här
+
+<Steps>
+
+1. **Skapa en övningsmapp med git.**
+
+   ```bash
+   mkdir forsta-sessionen
+   cd forsta-sessionen
+   git init
+   ```
+
+2. **Starta agenten** i mappen med `claude`, `codex` eller `opencode`.
+
+3. **Be om något litet.** Skriv till exempel:
+
+   <blockquote class="say">Skriv ett litet program som frågar efter mitt namn och mitt födelseår och svarar med hur gammal jag blir i år. Välj ett språk som redan finns installerat på den här datorn. Kör inte programmet än.</blockquote>
+
+   Läs vad agenten vill göra innan du godkänner varje steg.
+
+4. **Läs koden.** Öppna filen agenten skapade, eller be agenten visa den. Du ska kunna säga vad varje del gör. Kan du inte det, fråga:
+
+   <blockquote class="say">Förklara programmet rad för rad, för någon som har läst en grundkurs i programmering.</blockquote>
+
+5. **Kör det själv.** Öppna en andra terminal i samma mapp och kör programmet. Agenten kan berätta kommandot. Prova med riktiga värden.
+
+6. **Försök ha sönder det.** Skriv bokstäver i stället för ett årtal. Skriv ett årtal i framtiden. Skriv ingenting alls. Vad händer? Var det vad du väntade dig?
+
+7. **Be agenten rätta, och kontrollera att den gjorde det.**
+
+   <blockquote class="say">Programmet kraschar om jag skriver bokstäver som födelseår. Rätta det, och skriv ett test som visar att det är rättat. Kör testet.</blockquote>
+
+   Läs testet. Testar det verkligen det du bad om?
+
+8. **Se vad som ändrats och spara.** I din andra terminal:
+
+   ```bash
+   git status
+   git diff
+   git add -A
+   git commit -m "Första sessionen"
+   ```
+
+   `git diff` visar ingenting för helt nya filer innan du kört `git add`. Efter din första sparade version visar det varje ändring agenten gör.
+
+</Steps>
+
+## Vad du just gjorde
+
+Du gick igenom kursens fyra steg i liten skala:
+
+| Steg | Vad du gjorde |
+|---|---|
+| **Generera** | Bad agenten skriva programmet |
+| **Verifiera** | Läste koden och körde den |
+| **Testa** | Provade felaktig indata och lät agenten skriva ett test |
+| **Validera** | Frågade dig om programmet gör det du faktiskt ville |
+
+Läs mer på [generera, verifiera, testa, validera](/kunskap/verifiering/).
+
+## Vanor att ta med sig
+
+* **Spara ofta med git.** En sparad version före varje större ändring gör att du alltid kan gå tillbaka.
+* **Små uppdrag.** En agent som får en liten, tydlig uppgift ger ett resultat du hinner granska.
+* **Be om verifiering.** Fråga alltid hur du kan kontrollera resultatet, och gör det.
+* **Fråga agenten om miljön.** Felmeddelanden, git-kommandon och installationer är saker den är bra på att förklara.
+
+<Aside type="caution" title="Godkänn inte allt">
+De flesta agenter har ett läge där de slutar fråga om lov. Vänta med det. Just nu lär du dig mest av att se varje steg, och längre fram i kursen diskuterar vi när det är rimligt att släppa på kontrollen.
+</Aside>
+
+## Fundera på
+
+1. Hittade du något agenten hade missat? Hur hittade du det?
+2. Sa agenten vid något tillfälle att något fungerade utan att ha kört det?
+3. Vad hade du behövt kontrollera om programmet räknade ut något viktigare, till exempel en läkemedelsdos?
+
+Nästa steg: [in i harnessen](/del0/in-i-harnessen/).

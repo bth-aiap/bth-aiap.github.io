@@ -1,0 +1,58 @@
+---
+title: Fler verktyg
+description: En andra kodagent, och att köra flera agenter samtidigt med herdr och Tailscale
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Du behöver inget på den här sidan för att komma igång. Kom hit när du har arbetat ett tag i del 1.
+
+<Aside type="caution" title="Verktygen förändras snabbt">
+Installationskommandona nedan hämtades från respektive projekts egen dokumentation i november 2026. Om något inte fungerar, titta i den officiella dokumentationen först.
+</Aside>
+
+## En andra kodagent
+
+I del 1 ska du prova minst två olika agenter och dokumentera vad som skilde dem åt. Installera en av dem du inte redan har, enligt instruktionerna under [utvecklarmiljö](/del0/setup/#en-kodagent).
+
+Ett bra sätt att jämföra är att ge båda samma lilla uppgift i ditt projekt, på var sin gren, och titta på:
+
+* Vilka verktyg har agenten och vilka behörigheter ber den om?
+* Hur tydligt visar den vad den gjorde, så att du kan granska det?
+* Vad kostade det, i tid och i pengar?
+
+Kursens roller fungerar i alla tre agenterna, se [kursens agenter](/kunskap/agenter/#så-startar-du-en-roll).
+
+## herdr
+
+[herdr](https://herdr.dev/) är ett program för att köra och övervaka flera kodagenter på en gång. Det visar vilka agenter som arbetar, är klara eller väntar på dig, och agenterna fortsätter köra även om du stänger programmet. Det finns för macOS, Windows och Linux.
+
+```bash
+curl -fsSL https://herdr.dev/install.sh | sh
+```
+
+Installationsskriptet lägger programmet i `~/.local/bin`, så se till att den mappen finns i din `PATH`.
+
+I kursen använder vi herdr för att köra flera agenter parallellt, till exempel en som implementerar och en som granskar, och för att se hur agentkörning kan fördelas över flera maskiner. Det senare behöver du Tailscale till.
+
+## Tailscale
+
+[Tailscale](https://tailscale.com/) skapar ett privat nätverk mellan dina egna enheter. herdr kan ansluta till andra maskiner via SSH, och Tailscale är ett enkelt sätt att nå dem säkert utan att öppna portar mot internet.
+
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+```
+
+På macOS installerar du appen från [tailscale.com/download](https://tailscale.com/download). Under WSL används Tailscale normalt på Windowssidan, se [Tailscales dokumentation](https://tailscale.com/kb).
+
+## Kontrollera att det fungerar
+
+<Steps>
+
+1. Starta din andra agent i en tom mapp och be den skriva och köra en "Hello world".
+2. Starta `herdr` och öppna en agent där.
+
+</Steps>
+
+Läs mer om parallell och distribuerad körning på sidan om [harness](/del0/harness/#köra-agenter-parallellt-och-distribuerat).

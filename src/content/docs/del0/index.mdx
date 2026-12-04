@@ -1,12 +1,52 @@
 ---
-title: Del 0 – Förberedelser
-description: Utvecklarmiljö, LLM-bakgrund och harness
+title: Del 0 – Startbanan
+description: Från tom dator till din första session i kursrepot
 ---
 
-Del 0 ger inga poäng och har inget seminarium. Den ser till att alla har en fungerande miljö och en gemensam grund innan del 1 börjar.
+import { Aside } from '@astrojs/starlight/components';
 
-* [Utvecklarmiljö](/del0/setup/)
-* [Bakgrund om LLM:er](/del0/llm-bakgrund/)
-* [Harness](/del0/harness/)
+<p><span class="where web">På webben</span></p>
 
-Del 0 har inget startrepo, allt material finns på den här webbplatsen.
+Del 0 tar dig från en tom dator till din första session i kursrepot. Den ger inga poäng och har inget seminarium. Du gör den här på webbplatsen, med terminalen öppen bredvid.
+
+Du behöver inte ha använt terminal, git eller en kodagent förut. Varje steg säger vad du ska skriva och hur du ser att det fungerade.
+
+## Tre steg
+
+<ol class="path">
+  <li>
+    <span class="where web">På webben</span>
+    <strong><a href="/del0/setup/">Utvecklarmiljö</a></strong>
+    <p>Terminal, git, GitHub och en kodagent. Ungefär 4 timmar, mindre om du redan har delar av det.</p>
+  </li>
+  <li>
+    <span class="where web">På webben</span>
+    <strong><a href="/del0/forsta-sessionen/">Din första session</a></strong>
+    <p>Du låter agenten bygga ett litet program och övar på att granska vad den gjorde. Ungefär 2 timmar.</p>
+  </li>
+  <li>
+    <span class="where harness">I harnessen</span>
+    <strong><a href="/del0/in-i-harnessen/">In i harnessen</a></strong>
+    <p>Du forkar startrepot för del 1 och startar mentorn. Ungefär 1 timme. Sedan är du igång med del 1.</p>
+  </li>
+</ol>
+
+## Du är klar med del 0 när
+
+* du kan öppna en terminal och flytta dig mellan mappar
+* `git` fungerar och du är inloggad på GitHub från terminalen
+* minst en kodagent startar och kan skapa och köra en fil
+* du har din egen fork av startrepot för del 1 klonad på datorn
+* mentorn har svarat dig i ditt eget repo
+
+## Läs vid sidan av
+
+De här sidorna är bakgrund. Du behöver dem inte för att komma igång, men du behöver dem för att förstå *varför* agenten beter sig som den gör, och de kommer upp i seminarierna. Läs dem under de första veckorna av del 1.
+
+* [Bakgrund om LLM:er](/del0/llm-bakgrund/): hur modellen bakom agenten fungerar, och varför den kan ha fel med stort självförtroende
+* [Harness](/del0/harness/): programmet runt modellen, med verktyg, behörigheter och instruktionsfiler
+* [Fler verktyg](/del0/fler-verktyg/): en andra kodagent, och att köra flera agenter samtidigt
+
+<Aside type="tip" title="Fastnar du?">
+Från steg 2 har du en agent i terminalen. Klistra in felmeddelandet och fråga den vad det betyder. Det är ett av de bästa sätten att lära sig miljön, och en vana du kommer att ha nytta av hela kursen.
+</Aside>

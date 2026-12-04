@@ -1,0 +1,87 @@
+---
+title: In i harnessen
+description: Forka startrepot för del 1 och möt mentorn
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<p><span class="where harness">I harnessen</span> <span class="time">Steg 3 av 3, ungefär 1 studietimme</span></p>
+
+Det här är det sista du gör med webbplatsen som karta. När du är klar med sidan sitter du i ditt eget kursrepo med en mentor som vet var du är och vad som är nästa steg.
+
+## Vad ett startrepo är
+
+Varje poänggivande del har ett **startrepo** på GitHub. Du gör en egen kopia av det, en *fork*, och arbetar där. Din fork är det du lämnar in.
+
+Startrepot innehåller ingen kod. Koden genererar du själv, med AI. Det som finns är:
+
+| Fil | Vad den är |
+|---|---|
+| `AGENTS.md` | Instruktioner till din agent, och samtidigt din projektdokumentation. Den har rubriker som du fyller i under delen, och det är den läraren bedömer utifrån. |
+| `CLAUDE.md` | En rad som pekar Claude Code till `AGENTS.md`. |
+| `.claude/skills/` | [Kursens agenter](/kunskap/agenter/): mentorn, kunden och sabotören. |
+| `README.md` | Kort beskrivning av repot. |
+
+Din agent läser `AGENTS.md` i början av varje session. Det är så den vet att den är i en kurs, att du ska fatta besluten och att den ska hjälpa dig verifiera.
+
+## Gör så här
+
+<Steps>
+
+1. **Forka och klona startrepot för del 1.** Stå i din kursmapp och kör:
+
+   ```bash
+   gh repo fork bth-aiap/aiap-part1-hobby --clone
+   cd aiap-part1-hobby
+   ```
+
+   Kommandot skapar din fork på GitHub och hämtar den till datorn.
+
+2. **Kontrollera att du står i din egen fork.**
+
+   ```bash
+   git remote -v
+   ```
+
+   Raden `origin` ska innehålla ditt eget användarnamn, inte `bth-aiap`.
+
+3. **Läs `AGENTS.md`.** Hela filen. Den är på engelska eftersom den är skriven till agenten, men den är din. Lägg märke till vilka rubriker som är tomma. Dem fyller du i under del 1.
+
+4. **Starta din agent** i mappen med `claude`, `codex` eller `opencode`.
+
+5. **Starta mentorn.**
+
+   I Claude Code:
+
+   ```text
+   /mentor start
+   ```
+
+   I Codex och OpenCode:
+
+   <blockquote class="say">Kör mentor start.</blockquote>
+
+   Mentorn hälsar dig välkommen, frågar lite om din bakgrund, kontrollerar att repot är rätt uppsatt och visar hur du arbetar vidare.
+
+</Steps>
+
+<Aside type="tip" title="Om gh repo fork inte fungerar">
+Du kan också forka i webbläsaren: gå till [github.com/bth-aiap/aiap-part1-hobby](https://github.com/bth-aiap/aiap-part1-hobby), klicka på **Fork** och klona sedan din fork med `gh repo clone DITT-ANVÄNDARNAMN/aiap-part1-hobby`.
+</Aside>
+
+## Härifrån leder mentorn
+
+Du är nu i del 1. Från och med nu är arbetsgången:
+
+* Du frågar **mentorn** var du står och vad nästa steg är.
+* Du ber din agent **generera**, och du **verifierar**.
+* Du kallar in **kunden** och **sabotören** när du vill öva, se [kursens agenter](/kunskap/agenter/).
+* Webbplatsen finns kvar som uppslagsverk. [Uppgiften för del 1](/uppgifter/del1/) med alla krav ligger här, och mentorn länkar hit när det behövs.
+
+Läs [uppdraget för del 1](/del1/) för en överblick över vad som väntar.
+
+## Om något går fel
+
+* **Mentorn startar inte med snedstreck.** Kontrollera att du startade agenten i mappen `aiap-part1-hobby` och att mappen `.claude/skills/mentor/` finns där. Annars kan du alltid be om rollen vid namn.
+* **Agenten verkar inte känna till kursen.** Be den läsa `AGENTS.md`.
+* **Du får inte pusha.** Kör `gh auth status` och kontrollera att `origin` pekar på din egen fork.
