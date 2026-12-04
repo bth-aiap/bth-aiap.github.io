@@ -1,4 +1,177 @@
+/* Palette: "mission control". Dark is the primary theme, light is supported. */
+:root {
+	--sl-color-accent-low: #0a2e33;
+	--sl-color-accent: #0ea5a4;
+	--sl-color-accent-high: #a5f3ec;
+	--sl-color-black: #0b1014;
+	--sl-color-gray-6: #141b21;
+	--sl-color-gray-5: #232d36;
+	--aiap-web: #f5b74a;
+	--aiap-harness: #4ade80;
+	--aiap-human: #f472b6;
+	--aiap-card-bg: color-mix(in srgb, var(--sl-color-gray-6) 70%, transparent);
+	--aiap-card-border: var(--sl-color-gray-5);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d3f4f0;
+	--sl-color-accent: #0d7f7c;
+	--sl-color-accent-high: #0a3d3b;
+	--sl-color-black: #ffffff;
+	--sl-color-gray-6: #eef2f4;
+	--sl-color-gray-5: #c9d2d8;
+	--aiap-web: #9a6400;
+	--aiap-harness: #17803d;
+	--aiap-human: #b0246e;
+	--aiap-card-bg: #f7f9fa;
+	--aiap-card-border: #d5dde2;
+}
+
 .time {
 	font-style: italic;
 	opacity: 0.8;
+}
+
+/* Splash page hero */
+.hero {
+	padding-block: clamp(2rem, 8vmin, 5rem) 1rem;
+}
+
+.hero h1 {
+	background: linear-gradient(100deg, var(--sl-color-accent-high), var(--sl-color-accent) 60%, var(--aiap-harness));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	letter-spacing: -0.02em;
+}
+
+/* Badge that says where an activity takes place */
+.where {
+	display: inline-block;
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 0.1rem 0.55rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	line-height: 1.6;
+}
+
+.where.web {
+	color: var(--aiap-web);
+}
+
+.where.harness {
+	color: var(--aiap-harness);
+}
+
+.where.human {
+	color: var(--aiap-human);
+}
+
+/* Numbered route through the course */
+.sl-markdown-content ol.path {
+	list-style: none;
+	padding: 0;
+	margin-top: 1.5rem;
+	counter-reset: path;
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.sl-markdown-content ol.path > li {
+	counter-increment: path;
+	position: relative;
+	margin: 0;
+	padding: 1rem 1rem 1.1rem;
+	background: var(--aiap-card-bg);
+	border: 1px solid var(--aiap-card-border);
+	border-radius: 0.6rem;
+}
+
+.sl-markdown-content ol.path > li::before {
+	content: counter(path, decimal-leading-zero);
+	display: block;
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-2xl);
+	font-weight: 700;
+	color: var(--sl-color-accent);
+	line-height: 1;
+	margin-bottom: 0.6rem;
+}
+
+.sl-markdown-content ol.path > li > * {
+	margin: 0;
+}
+
+.sl-markdown-content ol.path > li > strong {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content ol.path > li > p {
+	margin-top: 0.35rem;
+	font-size: var(--sl-text-sm);
+}
+
+/* The course agents */
+.sl-markdown-content .cast {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.sl-markdown-content .cast > div {
+	margin: 0;
+	padding: 1rem;
+	background: var(--aiap-card-bg);
+	border: 1px solid var(--aiap-card-border);
+	border-top: 3px solid var(--sl-color-accent);
+	border-radius: 0.6rem;
+}
+
+.sl-markdown-content .cast > div > * {
+	margin: 0;
+}
+
+.sl-markdown-content .cast > div > strong {
+	display: block;
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content .cast > div > code {
+	display: inline-block;
+	margin-top: 0.35rem;
+}
+
+.sl-markdown-content .cast > div > p {
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-sm);
+}
+
+/* "Say this to your agent" */
+.sl-markdown-content blockquote.say {
+	border-inline-start: 3px solid var(--aiap-harness);
+	background: var(--aiap-card-bg);
+	padding: 0.75rem 1rem;
+	border-radius: 0 0.4rem 0.4rem 0;
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content blockquote.say::before {
+	content: 'Skriv till agenten';
+	display: block;
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--aiap-harness);
+	margin-bottom: 0.3rem;
 }
