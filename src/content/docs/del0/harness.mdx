@@ -7,7 +7,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 En språkmodell kan bara ta emot text och ge text tillbaka. Det är **harnessen** som gör den till en agent: programmet runt modellen som ger den verktyg, skickar in rätt kontext, kör det modellen ber om och styr vad den får göra. Claude Code, Codex och OpenCode är alla harnesses. Samma modell kan bete sig mycket olika i olika harnesses.
 
-<p class="time">(Ungefär 5 studietimmar)</p>
+<p class="time">(Ungefär 5 studietimmar. Läs under de första veckorna av del 1.)</p>
 
 ## Agentloopen
 
@@ -43,12 +43,23 @@ Före din uppgift lägger harnessen in en **systemprompt** (leverantörens grund
 
 Dessa filer läses in i början av varje session. De är det enda sätt du har att ge agenten bestående kunskap om projektet: hur man bygger, testar och kör, kodstil, vad den inte får göra, och hur resultat ska verifieras.
 
-I kursens startrepon är instruktionsfilerna i princip allt som finns. `CLAUDE.md` innehåller bara raden `@AGENTS.md`, som importerar den andra filen, så att det finns en enda fil att underhålla.
+I kursens startrepon är instruktionsfilerna det viktigaste som finns. `CLAUDE.md` innehåller bara raden `@AGENTS.md`, som importerar den andra filen, så att det finns en enda fil att underhålla.
 
 Konsekvenser för dig:
 
 * Instruktionsfilerna är kod i bemärkelsen att de styr resultatet: håll dem korta, konkreta och uppdaterade.
 * Instruktioner är inte garantier. Modellen kan ignorera dem, särskilt när kontexten är lång. Verifiera att de följs.
+
+## Skills: instruktioner som läses in vid behov
+
+Allt som står i instruktionsfilerna tar plats i kontexten i varje session. En **skill** är en instruktionsfil som bara läses in när den behövs: en mapp med en `SKILL.md` som har ett namn, en kort beskrivning och sedan själva instruktionerna. Harnessen visar bara namnet och beskrivningen för modellen tills skillen anropas.
+
+[Kursens agenter](/kunskap/agenter/) är byggda så. Mentorn, kunden och sabotören är var sin `SKILL.md` under `.claude/skills/` i startrepot. Samma modell och samma harness beter sig som tre olika personer, enbart på grund av text. Läs filerna och lägg märke till hur de är skrivna: vad rollen aldrig får göra, vilka kontroller den ska göra innan den börjar, och hur den ska lämna spår efter sig.
+
+Konsekvenser för dig:
+
+* Återkommande arbetssätt, till exempel hur en granskning ska gå till, kan du själv skriva som en skill.
+* En skill är instruktioner, inte garantier, precis som resten. Sabotörens säkerhetsregler är text som modellen oftast följer. Det är git som gör att du kan ångra om den inte gör det.
 
 ## Behörigheter och sandboxing
 
@@ -82,7 +93,7 @@ Distribuerad körning väcker också frågor som vi återkommer till: var finns 
 
 ## Skillnader mellan harnesses
 
-Claude Code, Codex och OpenCode skiljer sig åt i bland annat vilka modeller de kan använda, hur behörigheter och sandboxing fungerar, hur instruktionsfiler läses och vilka verktyg som finns. Under kursen kommer du att prova alla tre och själv bedöma skillnaderna. En bra utgångspunkt när du jämför är att fråga:
+Claude Code, Codex och OpenCode skiljer sig åt i bland annat vilka modeller de kan använda, hur behörigheter och sandboxing fungerar, hur instruktionsfiler läses och vilka verktyg som finns. Under kursen kommer du att prova minst två av dem och själv bedöma skillnaderna. En bra utgångspunkt när du jämför är att fråga:
 
 * Vilka verktyg har agenten och vilka behörigheter krävs?
 * Hur ser den till att kontexten inte tar slut?
