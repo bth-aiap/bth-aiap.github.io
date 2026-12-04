@@ -1,0 +1,82 @@
+---
+title: Kursens agenter
+description: Mentorn, kunden och sabotören, rollerna som din kodagent spelar i kursrepot
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Startrepot du forkar innehåller mer än en tom mall. Där finns tre **roller** som din egen kodagent kan spela. De är skrivna som instruktionsfiler i mappen `.claude/skills/`, så du kan läsa exakt vad de är tillsagda att göra. Att läsa dem är en bra övning i sig: kursen lär ut hur man styr agenter, och är själv styrd på det sättet.
+
+<Aside type="note">
+Rollerna är övning och stöd. De bedömer dig inte, och de kan ha fel. Det som bedöms är ditt repo, din `AGENTS.md` och seminariet. Hittar du ett fel hos mentorn har du gjort precis det kursen går ut på.
+</Aside>
+
+## Så startar du en roll
+
+Starta din kodagent i ditt klonade kursrepo. Hur du sedan kallar på en roll beror på vilken agent du kör:
+
+| Agent | Så gör du |
+|---|---|
+| Claude Code | Skriv kommandot med snedstreck, till exempel `/mentor` |
+| Codex, OpenCode | Be om rollen vid namn, till exempel "kör mentor status". Agenten läser då instruktionerna i `.claude/skills/` |
+
+Du avslutar en roll genom att säga det, eller genom att starta en ny session.
+
+## Mentorn
+
+Mentorn är din handledare. Den utgår från ditt repo, inte från teori: den läser din `AGENTS.md`, din kod, dina tester och din git-historik innan den säger något. Sedan ställer den en fråga i taget.
+
+| Kommando | Vad som händer |
+|---|---|
+| `/mentor start` | Ditt första pass. Mentorn kontrollerar att repot är rätt uppsatt, visar hur kursen fungerar i harnessen och hjälper dig mot ett första projektval. |
+| `/mentor` eller `/mentor status` | En karta över kraven: för varje krav om underlaget är *funnet*, *tunt* eller *saknas*, och vad som är det mest värdefulla nästa steget. |
+| `/mentor seminar` | Övning inför seminariet, med följdfrågor och en fråga där insatsen plötsligt ändras. |
+| `/mentor` följt av en fråga | Ett kort svar med exempel ur din egen kod, och en fråga tillbaka. |
+
+Mentorn fattar aldrig dina beslut, skriver inte de bedömda delarna av `AGENTS.md` åt dig och sätter inga betyg.
+
+## Kunden
+
+Kunden spelar personen som projektet är till för. Du övar på det inget test kan täcka: **validering**, att du bygger rätt sak för en riktig människa. Kunden pratar som en användare, är lite vag och håller inne med saker tills du ställer rätt fråga.
+
+| Kommando | Scen |
+|---|---|
+| `/client brief` | Det första samtalet. Du tar reda på vad personen faktiskt behöver. |
+| `/client change` | Projektet pågår och kunden vill ändra något. Lägg märke till vad ändringen gör med insatsen. |
+| `/client demo` | Kunden provar det du byggt, som en icke-teknisk person skulle göra. |
+
+Du avslutar scenen med "debrief". Då kliver agenten ur rollen, berättar vad den höll inne med och föreslår ändringar i dina krav. Du bestämmer vilka du tar.
+
+En simulerad kund ersätter inte en riktig. Ett samtal med en verklig person som skulle använda projektet är värt mer, och är något du kan ta med till seminariet.
+
+## Sabotören
+
+AI skriver koden i kursen, så färdigheten som räknas är att upptäcka vad som är fel med den. Sabotören ger dig övning med facit.
+
+| Kommando | Vad som händer |
+|---|---|
+| `/saboteur plant` | Sabotören skapar en lokal gren som ser ut som ett vanligt bidrag från en AI-agent, men som innehåller planterade fel och minst ett falskt spår. |
+| `/saboteur reveal` | Du redovisar vad du hittat. Sedan får du facit: vad du fångade, vad du missade och vilken sorts verifiering som hade hittat det. |
+
+Sabotören arbetar bara på en lokal gren. Den rör aldrig din huvudgren, pushar ingenting och ändrar inga beroenden. Du behöver ett projekt med fungerande kod och några krav innan den kan köra.
+
+Planterade fel är övning. De räknas inte som fall där din verifiering hittade ett verkligt fel i AI-genererad kod. Hittar du däremot ett riktigt fel på vägen räknas det.
+
+<Aside type="tip">
+Kör `/saboteur plant` i en egen session och stäng den, så att ändringarna inte rullar förbi på skärmen. I Claude Code sköter en underagent planteringen.
+</Aside>
+
+## Spåren de lämnar
+
+Rollerna skriver korta anteckningar i ditt repo:
+
+* `docs/cast-log.md`: en rad per pass med mentorn, kunden eller sabotören
+* `docs/saboteur.md`: resultatet av varje sabotörsrunda
+
+Filerna är dina. Läraren kan läsa dem inför ett samtal, och du kan använda dem när du förbereder seminariet.
+
+## I vilka delar finns rollerna?
+
+Rollerna finns i startrepot för del 1. I del 2 och del 3 följer de med i versioner som är anpassade till insatsen.
+
+{/* TODO: rollerna finns ännu bara i aiap-part1-hobby (grenen agent-cast). Lägg till dem i aiap-part2-webapp och aiap-part3-critical, se QUESTIONS.md */}
