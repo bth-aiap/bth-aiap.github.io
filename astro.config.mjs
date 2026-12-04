@@ -7,7 +7,7 @@ export default defineConfig({
 	site: 'https://bth-aiap.github.io',
 	integrations: [
 		starlight({
-			title: 'AIAP',
+			title: 'AIAP · DV1747',
 			defaultLocale: 'root',
 			locales: { root: { label: 'Svenska', lang: 'sv' } },
 			sidebar: [
